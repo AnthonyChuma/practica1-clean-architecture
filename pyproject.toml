@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "expense-tracker-clean"
+version = "0.1.0"
+description = "Personal expense tracker built with Clean Architecture"
+requires-python = ">=3.13"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ["py313"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.importlinter]
+root_package = "expense_tracker"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "clean-layers"
+name = "Clean Architecture layer dependencies"
+type = "layers"
+layers = [
+    "expense_tracker.infrastructure",
+    "expense_tracker.adapters",
+    "expense_tracker.application",
+    "expense_tracker.domain",
+]
+
+[[tool.importlinter.contracts]]
+id = "domain-frameworks"
+name = "Domain must not depend on frameworks"
+type = "forbidden"
+source_modules = ["expense_tracker.domain"]
+forbidden_modules = [
+    "fastapi",
+    "sqlalchemy",
+    "pydantic",
+]
+
+[[tool.importlinter.contracts]]
+id = "application-frameworks"
+name = "Application must not depend on frameworks"
+type = "forbidden"
+source_modules = ["expense_tracker.application"]
+forbidden_modules = [
+    "fastapi",
+    "sqlalchemy",
+    "pydantic",
+]
